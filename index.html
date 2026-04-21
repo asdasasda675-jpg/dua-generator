@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مولد الدعاء</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+      padding: 50px;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+    }
+
+    .output {
+      margin-top: 40px;
+      padding: 20px;
+      background: #1e293b;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>✨ مولد الدعاء ✨</h1>
+
+  <input id="textInput" placeholder="اكتب الدعاء هنا...">
+  <br>
+  <button onclick="generate()">إنشاء</button>
+
+  <div class="output" id="result" style="display:none;">
+    <h2 id="outputText"></h2>
+    <button onclick="speak()">🔊 تشغيل الصوت</button>
+  </div>
+
+  <script>
+    let text = "";
+
+    function generate() {
+      text = document.getElementById("textInput").value;
+
+      if (text.trim() === "") {
+        alert("اكتب حاجة الأول");
+        return;
+      }
+
+      document.getElementById("outputText").innerText = text;
+      document.getElementById("result").style.display = "block";
+    }
+
+    function speak() {
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = "ar-SA";
+      speech.rate = 0.9;
+      window.speechSynthesis.speak(speech);
+    }
+  </script>
+
+</body>
+</html>
